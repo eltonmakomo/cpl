@@ -140,8 +140,8 @@ function Index() {
 
       {/* Capabilities */}
       <section className="relative isolate overflow-hidden bg-ink py-24 text-ink-foreground">
-        <img src={factory.url} alt="" loading="lazy" className="img-enhance absolute inset-0 -z-10 size-full object-cover opacity-20" />
-        <div className="absolute inset-0 -z-10 bg-linear-to-b from-ink via-ink/90 to-ink" />
+        <img src={factory.url} alt="" loading="lazy" className="img-enhance absolute inset-0 -z-10 size-full object-cover opacity-55" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-b from-ink/80 via-ink/45 to-ink/80" />
         <div className="mx-auto max-w-7xl px-6">
           <Eyebrow light>Manufacturing Capabilities</Eyebrow>
           <h2 className="mt-5 max-w-3xl text-4xl font-extrabold font-wide leading-tight sm:text-5xl">The full solution — we are not just a packaging supplier.</h2>

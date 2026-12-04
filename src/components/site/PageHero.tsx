@@ -17,9 +17,9 @@ export function PageHero({
   return (
     <section className="relative isolate overflow-hidden bg-ink-gradient pb-20 pt-36 text-ink-foreground sm:pt-44">
       {image && (
-        <img src={image} alt="" className="img-enhance absolute inset-0 -z-10 size-full object-cover opacity-30" fetchPriority="high" />
+        <img src={image} alt="" className="img-enhance absolute inset-0 -z-10 size-full object-cover opacity-60" fetchPriority="high" />
       )}
-      <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/70 to-ink/30" />
+      <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/45 to-ink/15" />
       <div aria-hidden className="absolute -right-24 top-24 -z-10 size-[28rem] rounded-full bg-primary-glow/30 blur-3xl" />
       <div className="mx-auto max-w-7xl px-6">
         <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-xs text-ink-foreground/60">

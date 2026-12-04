@@ -6,8 +6,8 @@ export function QuoteCta() {
   return (
     <section className="px-3 py-20 sm:px-5">
       <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-ink px-8 py-16 text-ink-foreground sm:px-14 sm:py-20">
-        <img src={plant.url} alt="" loading="lazy" className="img-enhance absolute inset-0 -z-10 size-full object-cover opacity-25" />
-        <div className="absolute inset-0 -z-10 bg-linear-to-r from-ink via-ink/85 to-primary/40" />
+        <img src={plant.url} alt="" loading="lazy" className="img-enhance absolute inset-0 -z-10 size-full object-cover opacity-50" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-ink via-ink/60 to-primary/25" />
         <div className="grid items-end gap-10 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-accent">Request A Quote</p>
