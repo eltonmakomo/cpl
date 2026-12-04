@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AchievementsRouteImport } from './routes/achievements'
+import { Route as InfrastructureRouteImport } from './routes/infrastructure'
+import { Route as QualityAssuranceRouteImport } from './routes/quality-assurance'
+import { Route as AboutIndexRouteImport } from './routes/about.index'
+import { Route as AboutBusinessUnitsRouteImport } from './routes/about.business-units'
+import { Route as AboutCorporateProfileRouteImport } from './routes/about.corporate-profile'
+import { Route as AboutHistoryRouteImport } from './routes/about.history'
+import { Route as ProductsIndexRouteImport } from './routes/products.index'
+import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AchievementsRoute = AchievementsRouteImport.update({
+  id: '/achievements',
+  path: '/achievements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InfrastructureRoute = InfrastructureRouteImport.update({
+  id: '/infrastructure',
+  path: '/infrastructure',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QualityAssuranceRoute = QualityAssuranceRouteImport.update({
+  id: '/quality-assurance',
+  path: '/quality-assurance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutIndexRoute = AboutIndexRouteImport.update({
+  id: '/about/',
+  path: '/about/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutBusinessUnitsRoute = AboutBusinessUnitsRouteImport.update({
+  id: '/about/business-units',
+  path: '/about/business-units',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutCorporateProfileRoute = AboutCorporateProfileRouteImport.update({
+  id: '/about/corporate-profile',
+  path: '/about/corporate-profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutHistoryRoute = AboutHistoryRouteImport.update({
+  id: '/about/history',
+  path: '/about/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsIndexRoute = ProductsIndexRouteImport.update({
+  id: '/products/',
+  path: '/products/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsSlugRoute = ProductsSlugRouteImport.update({
+  id: '/products/$slug',
+  path: '/products/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/achievements': typeof AchievementsRoute
+  '/infrastructure': typeof InfrastructureRoute
+  '/quality-assurance': typeof QualityAssuranceRoute
+  '/about/business-units': typeof AboutBusinessUnitsRoute
+  '/about/corporate-profile': typeof AboutCorporateProfileRoute
+  '/about/history': typeof AboutHistoryRoute
+  '/products/$slug': typeof ProductsSlugRoute
+  '/about/': typeof AboutIndexRoute
+  '/products/': typeof ProductsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/achievements': typeof AchievementsRoute
+  '/infrastructure': typeof InfrastructureRoute
+  '/quality-assurance': typeof QualityAssuranceRoute
+  '/about/business-units': typeof AboutBusinessUnitsRoute
+  '/about/corporate-profile': typeof AboutCorporateProfileRoute
+  '/about/history': typeof AboutHistoryRoute
+  '/products/$slug': typeof ProductsSlugRoute
+  '/about': typeof AboutIndexRoute
+  '/products': typeof ProductsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/achievements': typeof AchievementsRoute
+  '/infrastructure': typeof InfrastructureRoute
+  '/quality-assurance': typeof QualityAssuranceRoute
+  '/about/business-units': typeof AboutBusinessUnitsRoute
+  '/about/corporate-profile': typeof AboutCorporateProfileRoute
+  '/about/history': typeof AboutHistoryRoute
+  '/products/$slug': typeof ProductsSlugRoute
+  '/about/': typeof AboutIndexRoute
+  '/products/': typeof ProductsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/achievements'
+    | '/infrastructure'
+    | '/quality-assurance'
+    | '/about/business-units'
+    | '/about/corporate-profile'
+    | '/about/history'
+    | '/products/$slug'
+    | '/about/'
+    | '/products/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/achievements'
+    | '/infrastructure'
+    | '/quality-assurance'
+    | '/about/business-units'
+    | '/about/corporate-profile'
+    | '/about/history'
+    | '/products/$slug'
+    | '/about'
+    | '/products'
+  id:
+    | '__root__'
+    | '/'
+    | '/achievements'
+    | '/infrastructure'
+    | '/quality-assurance'
+    | '/about/business-units'
+    | '/about/corporate-profile'
+    | '/about/history'
+    | '/products/$slug'
+    | '/about/'
+    | '/products/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AchievementsRoute: typeof AchievementsRoute
+  InfrastructureRoute: typeof InfrastructureRoute
+  QualityAssuranceRoute: typeof QualityAssuranceRoute
+  AboutBusinessUnitsRoute: typeof AboutBusinessUnitsRoute
+  AboutCorporateProfileRoute: typeof AboutCorporateProfileRoute
+  AboutHistoryRoute: typeof AboutHistoryRoute
+  ProductsSlugRoute: typeof ProductsSlugRoute
+  AboutIndexRoute: typeof AboutIndexRoute
+  ProductsIndexRoute: typeof ProductsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/achievements': {
+      id: '/achievements'
+      path: '/achievements'
+      fullPath: '/achievements'
+      preLoaderRoute: typeof AchievementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/infrastructure': {
+      id: '/infrastructure'
+      path: '/infrastructure'
+      fullPath: '/infrastructure'
+      preLoaderRoute: typeof InfrastructureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quality-assurance': {
+      id: '/quality-assurance'
+      path: '/quality-assurance'
+      fullPath: '/quality-assurance'
+      preLoaderRoute: typeof QualityAssuranceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about/': {
+      id: '/about/'
+      path: '/about'
+      fullPath: '/about/'
+      preLoaderRoute: typeof AboutIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about/business-units': {
+      id: '/about/business-units'
+      path: '/about/business-units'
+      fullPath: '/about/business-units'
+      preLoaderRoute: typeof AboutBusinessUnitsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about/corporate-profile': {
+      id: '/about/corporate-profile'
+      path: '/about/corporate-profile'
+      fullPath: '/about/corporate-profile'
+      preLoaderRoute: typeof AboutCorporateProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about/history': {
+      id: '/about/history'
+      path: '/about/history'
+      fullPath: '/about/history'
+      preLoaderRoute: typeof AboutHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products/': {
+      id: '/products/'
+      path: '/products'
+      fullPath: '/products/'
+      preLoaderRoute: typeof ProductsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products/$slug': {
+      id: '/products/$slug'
+      path: '/products/$slug'
+      fullPath: '/products/$slug'
+      preLoaderRoute: typeof ProductsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AchievementsRoute: AchievementsRoute,
+  InfrastructureRoute: InfrastructureRoute,
+  QualityAssuranceRoute: QualityAssuranceRoute,
+  AboutBusinessUnitsRoute: AboutBusinessUnitsRoute,
+  AboutCorporateProfileRoute: AboutCorporateProfileRoute,
+  AboutHistoryRoute: AboutHistoryRoute,
+  ProductsSlugRoute: ProductsSlugRoute,
+  AboutIndexRoute: AboutIndexRoute,
+  ProductsIndexRoute: ProductsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
