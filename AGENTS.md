@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Site copy lives in src/lib/content.ts, taken from the original cpl.co.zw site; don't invent content. Why: client requires the live site as the single source of truth.
+- Product pack images are hotlinked from cpl.co.zw; enhanced photos/logo are Lovable assets in src/assets. Why: keep the repo light.
+- Enquiries (contact + quote) insert into public.enquiries (anon insert only, no read). Why: public form, private data.
+- Nav lives in src/components/site/nav.ts; never add a Management Team page. Why: client asked to remove it.

@@ -46,7 +46,7 @@ export function Header() {
                     <li key={i.label}>
                       <Link
                         to={i.to}
-                        params={i.params}
+                        {...(i.params ? { params: i.params } : {})}
                         className="block rounded-lg px-3 py-2 text-sm text-foreground/85 hover:bg-secondary hover:text-primary"
                       >
                         {i.label}
@@ -87,7 +87,7 @@ export function Header() {
                     <ul className="mt-2 space-y-1">
                       {g.items.map((i) => (
                         <li key={i.label}>
-                          <Link to={i.to} params={i.params} className="block py-1 text-base">{i.label}</Link>
+                          <Link to={i.to} {...(i.params ? { params: i.params } : {})} className="block py-1 text-base">{i.label}</Link>
                         </li>
                       ))}
                     </ul>

@@ -11,14 +11,25 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AchievementsRouteImport } from './routes/achievements'
+import { Route as BlogRouteImport } from './routes/blog'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as GraphitiMaxpakRouteImport } from './routes/graphiti-maxpak'
 import { Route as InfrastructureRouteImport } from './routes/infrastructure'
+import { Route as MediaRouteImport } from './routes/media'
 import { Route as QualityAssuranceRouteImport } from './routes/quality-assurance'
 import { Route as AboutIndexRouteImport } from './routes/about.index'
 import { Route as AboutBusinessUnitsRouteImport } from './routes/about.business-units'
 import { Route as AboutCorporateProfileRouteImport } from './routes/about.corporate-profile'
 import { Route as AboutHistoryRouteImport } from './routes/about.history'
+import { Route as GalleryPhotosRouteImport } from './routes/gallery.photos'
+import { Route as GalleryVideosRouteImport } from './routes/gallery.videos'
+import { Route as NewsIndexRouteImport } from './routes/news.index'
+import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
+import { Route as SustainabilityIndexRouteImport } from './routes/sustainability.index'
+import { Route as SustainabilityEnvironmentalResponsibilityRouteImport } from './routes/sustainability.environmental-responsibility'
+import { Route as SustainabilitySocialResponsibilityRouteImport } from './routes/sustainability.social-responsibility'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -30,9 +41,29 @@ const AchievementsRoute = AchievementsRouteImport.update({
   path: '/achievements',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GraphitiMaxpakRoute = GraphitiMaxpakRouteImport.update({
+  id: '/graphiti-maxpak',
+  path: '/graphiti-maxpak',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InfrastructureRoute = InfrastructureRouteImport.update({
   id: '/infrastructure',
   path: '/infrastructure',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediaRoute = MediaRouteImport.update({
+  id: '/media',
+  path: '/media',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QualityAssuranceRoute = QualityAssuranceRouteImport.update({
@@ -60,6 +91,26 @@ const AboutHistoryRoute = AboutHistoryRouteImport.update({
   path: '/about/history',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GalleryPhotosRoute = GalleryPhotosRouteImport.update({
+  id: '/gallery/photos',
+  path: '/gallery/photos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryVideosRoute = GalleryVideosRouteImport.update({
+  id: '/gallery/videos',
+  path: '/gallery/videos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsIndexRoute = NewsIndexRouteImport.update({
+  id: '/news/',
+  path: '/news/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsSlugRoute = NewsSlugRouteImport.update({
+  id: '/news/$slug',
+  path: '/news/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsIndexRoute = ProductsIndexRouteImport.update({
   id: '/products/',
   path: '/products/',
@@ -70,94 +121,188 @@ const ProductsSlugRoute = ProductsSlugRouteImport.update({
   path: '/products/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SustainabilityIndexRoute = SustainabilityIndexRouteImport.update({
+  id: '/sustainability/',
+  path: '/sustainability/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SustainabilityEnvironmentalResponsibilityRoute =
+  SustainabilityEnvironmentalResponsibilityRouteImport.update({
+    id: '/sustainability/environmental-responsibility',
+    path: '/sustainability/environmental-responsibility',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SustainabilitySocialResponsibilityRoute =
+  SustainabilitySocialResponsibilityRouteImport.update({
+    id: '/sustainability/social-responsibility',
+    path: '/sustainability/social-responsibility',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/achievements': typeof AchievementsRoute
+  '/blog': typeof BlogRoute
+  '/contact': typeof ContactRoute
+  '/graphiti-maxpak': typeof GraphitiMaxpakRoute
   '/infrastructure': typeof InfrastructureRoute
+  '/media': typeof MediaRoute
   '/quality-assurance': typeof QualityAssuranceRoute
   '/about/business-units': typeof AboutBusinessUnitsRoute
   '/about/corporate-profile': typeof AboutCorporateProfileRoute
   '/about/history': typeof AboutHistoryRoute
+  '/gallery/photos': typeof GalleryPhotosRoute
+  '/gallery/videos': typeof GalleryVideosRoute
+  '/news/$slug': typeof NewsSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
+  '/sustainability/environmental-responsibility': typeof SustainabilityEnvironmentalResponsibilityRoute
+  '/sustainability/social-responsibility': typeof SustainabilitySocialResponsibilityRoute
   '/about/': typeof AboutIndexRoute
+  '/news/': typeof NewsIndexRoute
   '/products/': typeof ProductsIndexRoute
+  '/sustainability/': typeof SustainabilityIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/achievements': typeof AchievementsRoute
+  '/blog': typeof BlogRoute
+  '/contact': typeof ContactRoute
+  '/graphiti-maxpak': typeof GraphitiMaxpakRoute
   '/infrastructure': typeof InfrastructureRoute
+  '/media': typeof MediaRoute
   '/quality-assurance': typeof QualityAssuranceRoute
   '/about/business-units': typeof AboutBusinessUnitsRoute
   '/about/corporate-profile': typeof AboutCorporateProfileRoute
   '/about/history': typeof AboutHistoryRoute
+  '/gallery/photos': typeof GalleryPhotosRoute
+  '/gallery/videos': typeof GalleryVideosRoute
+  '/news/$slug': typeof NewsSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
+  '/sustainability/environmental-responsibility': typeof SustainabilityEnvironmentalResponsibilityRoute
+  '/sustainability/social-responsibility': typeof SustainabilitySocialResponsibilityRoute
   '/about': typeof AboutIndexRoute
+  '/news': typeof NewsIndexRoute
   '/products': typeof ProductsIndexRoute
+  '/sustainability': typeof SustainabilityIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/achievements': typeof AchievementsRoute
+  '/blog': typeof BlogRoute
+  '/contact': typeof ContactRoute
+  '/graphiti-maxpak': typeof GraphitiMaxpakRoute
   '/infrastructure': typeof InfrastructureRoute
+  '/media': typeof MediaRoute
   '/quality-assurance': typeof QualityAssuranceRoute
   '/about/business-units': typeof AboutBusinessUnitsRoute
   '/about/corporate-profile': typeof AboutCorporateProfileRoute
   '/about/history': typeof AboutHistoryRoute
+  '/gallery/photos': typeof GalleryPhotosRoute
+  '/gallery/videos': typeof GalleryVideosRoute
+  '/news/$slug': typeof NewsSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
+  '/sustainability/environmental-responsibility': typeof SustainabilityEnvironmentalResponsibilityRoute
+  '/sustainability/social-responsibility': typeof SustainabilitySocialResponsibilityRoute
   '/about/': typeof AboutIndexRoute
+  '/news/': typeof NewsIndexRoute
   '/products/': typeof ProductsIndexRoute
+  '/sustainability/': typeof SustainabilityIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/achievements'
+    | '/blog'
+    | '/contact'
+    | '/graphiti-maxpak'
     | '/infrastructure'
+    | '/media'
     | '/quality-assurance'
     | '/about/business-units'
     | '/about/corporate-profile'
     | '/about/history'
+    | '/gallery/photos'
+    | '/gallery/videos'
+    | '/news/$slug'
     | '/products/$slug'
+    | '/sustainability/environmental-responsibility'
+    | '/sustainability/social-responsibility'
     | '/about/'
+    | '/news/'
     | '/products/'
+    | '/sustainability/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/achievements'
+    | '/blog'
+    | '/contact'
+    | '/graphiti-maxpak'
     | '/infrastructure'
+    | '/media'
     | '/quality-assurance'
     | '/about/business-units'
     | '/about/corporate-profile'
     | '/about/history'
+    | '/gallery/photos'
+    | '/gallery/videos'
+    | '/news/$slug'
     | '/products/$slug'
+    | '/sustainability/environmental-responsibility'
+    | '/sustainability/social-responsibility'
     | '/about'
+    | '/news'
     | '/products'
+    | '/sustainability'
   id:
     | '__root__'
     | '/'
     | '/achievements'
+    | '/blog'
+    | '/contact'
+    | '/graphiti-maxpak'
     | '/infrastructure'
+    | '/media'
     | '/quality-assurance'
     | '/about/business-units'
     | '/about/corporate-profile'
     | '/about/history'
+    | '/gallery/photos'
+    | '/gallery/videos'
+    | '/news/$slug'
     | '/products/$slug'
+    | '/sustainability/environmental-responsibility'
+    | '/sustainability/social-responsibility'
     | '/about/'
+    | '/news/'
     | '/products/'
+    | '/sustainability/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AchievementsRoute: typeof AchievementsRoute
+  BlogRoute: typeof BlogRoute
+  ContactRoute: typeof ContactRoute
+  GraphitiMaxpakRoute: typeof GraphitiMaxpakRoute
   InfrastructureRoute: typeof InfrastructureRoute
+  MediaRoute: typeof MediaRoute
   QualityAssuranceRoute: typeof QualityAssuranceRoute
   AboutBusinessUnitsRoute: typeof AboutBusinessUnitsRoute
   AboutCorporateProfileRoute: typeof AboutCorporateProfileRoute
   AboutHistoryRoute: typeof AboutHistoryRoute
+  GalleryPhotosRoute: typeof GalleryPhotosRoute
+  GalleryVideosRoute: typeof GalleryVideosRoute
+  NewsSlugRoute: typeof NewsSlugRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
+  SustainabilityEnvironmentalResponsibilityRoute: typeof SustainabilityEnvironmentalResponsibilityRoute
+  SustainabilitySocialResponsibilityRoute: typeof SustainabilitySocialResponsibilityRoute
   AboutIndexRoute: typeof AboutIndexRoute
+  NewsIndexRoute: typeof NewsIndexRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
+  SustainabilityIndexRoute: typeof SustainabilityIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -176,11 +321,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AchievementsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/graphiti-maxpak': {
+      id: '/graphiti-maxpak'
+      path: '/graphiti-maxpak'
+      fullPath: '/graphiti-maxpak'
+      preLoaderRoute: typeof GraphitiMaxpakRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/infrastructure': {
       id: '/infrastructure'
       path: '/infrastructure'
       fullPath: '/infrastructure'
       preLoaderRoute: typeof InfrastructureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/media': {
+      id: '/media'
+      path: '/media'
+      fullPath: '/media'
+      preLoaderRoute: typeof MediaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/quality-assurance': {
@@ -218,6 +391,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutHistoryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gallery/photos': {
+      id: '/gallery/photos'
+      path: '/gallery/photos'
+      fullPath: '/gallery/photos'
+      preLoaderRoute: typeof GalleryPhotosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery/videos': {
+      id: '/gallery/videos'
+      path: '/gallery/videos'
+      fullPath: '/gallery/videos'
+      preLoaderRoute: typeof GalleryVideosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/': {
+      id: '/news/'
+      path: '/news'
+      fullPath: '/news/'
+      preLoaderRoute: typeof NewsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/$slug': {
+      id: '/news/$slug'
+      path: '/news/$slug'
+      fullPath: '/news/$slug'
+      preLoaderRoute: typeof NewsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/': {
       id: '/products/'
       path: '/products'
@@ -232,20 +433,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sustainability/': {
+      id: '/sustainability/'
+      path: '/sustainability'
+      fullPath: '/sustainability/'
+      preLoaderRoute: typeof SustainabilityIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sustainability/environmental-responsibility': {
+      id: '/sustainability/environmental-responsibility'
+      path: '/sustainability/environmental-responsibility'
+      fullPath: '/sustainability/environmental-responsibility'
+      preLoaderRoute: typeof SustainabilityEnvironmentalResponsibilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sustainability/social-responsibility': {
+      id: '/sustainability/social-responsibility'
+      path: '/sustainability/social-responsibility'
+      fullPath: '/sustainability/social-responsibility'
+      preLoaderRoute: typeof SustainabilitySocialResponsibilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AchievementsRoute: AchievementsRoute,
+  BlogRoute: BlogRoute,
+  ContactRoute: ContactRoute,
+  GraphitiMaxpakRoute: GraphitiMaxpakRoute,
   InfrastructureRoute: InfrastructureRoute,
+  MediaRoute: MediaRoute,
   QualityAssuranceRoute: QualityAssuranceRoute,
   AboutBusinessUnitsRoute: AboutBusinessUnitsRoute,
   AboutCorporateProfileRoute: AboutCorporateProfileRoute,
   AboutHistoryRoute: AboutHistoryRoute,
+  GalleryPhotosRoute: GalleryPhotosRoute,
+  GalleryVideosRoute: GalleryVideosRoute,
+  NewsSlugRoute: NewsSlugRoute,
   ProductsSlugRoute: ProductsSlugRoute,
+  SustainabilityEnvironmentalResponsibilityRoute:
+    SustainabilityEnvironmentalResponsibilityRoute,
+  SustainabilitySocialResponsibilityRoute:
+    SustainabilitySocialResponsibilityRoute,
   AboutIndexRoute: AboutIndexRoute,
+  NewsIndexRoute: NewsIndexRoute,
   ProductsIndexRoute: ProductsIndexRoute,
+  SustainabilityIndexRoute: SustainabilityIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

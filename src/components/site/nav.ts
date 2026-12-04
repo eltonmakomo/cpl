@@ -39,8 +39,9 @@ export const navGroups: NavGroup[] = [
   },
   {
     label: "Media",
-    to: "/news",
+    to: "/media",
     items: [
+      { label: "Media Overview", to: "/media" },
       { label: "News", to: "/news" },
       { label: "Blog", to: "/blog" },
       { label: "Photo Gallery", to: "/gallery/photos" },
