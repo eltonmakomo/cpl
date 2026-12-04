@@ -11,6 +11,7 @@ import { awards, categories, clients, posts } from "@/lib/content";
 import { seo } from "@/lib/seo";
 import { Eyebrow } from "@/components/site/PageHero";
 import { QuoteCta } from "@/components/site/QuoteCta";
+import { ParallaxImage } from "@/components/site/ParallaxImage";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -49,19 +50,19 @@ function Index() {
               CPL is the only Zimbabwean company with over 60 years full time experience in the supply of high aesthetic laminated flexible packaging.
             </p>
             <div className="animate-rise mt-10 flex flex-wrap gap-3">
-              <Link to="/contact" hash="quote" className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-4 font-semibold shadow-soft transition-transform hover:-translate-y-0.5">
+              <Link to="/contact" hash="quote" className="motion-button inline-flex items-center gap-2 rounded-full bg-brand px-7 py-4 font-semibold shadow-soft">
                 Request a Quote <ArrowRight className="size-4" />
               </Link>
-              <Link to="/products" className="glass-dark inline-flex items-center gap-2 rounded-full px-7 py-4 font-semibold">
+              <Link to="/products" className="motion-button glass-dark inline-flex items-center gap-2 rounded-full px-7 py-4 font-semibold">
                 Explore Products
               </Link>
             </div>
           </div>
 
           <div className="relative h-[440px] sm:h-[540px]">
-            <img src={s2.url} alt="Snack and biscuit packaging printed by CPL" fetchPriority="high" className="img-enhance absolute right-0 top-0 h-[62%] w-[92%] rounded-3xl object-cover shadow-lift" />
-            <img src={s3.url} alt="Soap, detergent and confectionery packaging printed by CPL" className="img-enhance absolute bottom-10 left-0 h-[46%] w-[66%] rounded-3xl border-4 border-ink object-cover shadow-lift" />
-            <img src={s4.url} alt="Dairy, tea and frozen food packaging printed by CPL" className="img-enhance absolute bottom-0 right-4 h-[34%] w-[40%] rounded-2xl border-4 border-ink object-cover shadow-lift" />
+            <ParallaxImage src={s2.url} alt="Snack and biscuit packaging printed by CPL" fetchPriority="high" speed={0.04} scale={1.08} className="hero-photo img-enhance absolute right-0 top-0 h-[62%] w-[92%] rounded-3xl object-cover shadow-lift" />
+            <ParallaxImage src={s3.url} alt="Soap, detergent and confectionery packaging printed by CPL" speed={0.07} scale={1.1} className="hero-photo img-enhance absolute bottom-10 left-0 h-[46%] w-[66%] rounded-3xl border-4 border-ink object-cover shadow-lift" />
+            <ParallaxImage src={s4.url} alt="Dairy, tea and frozen food packaging printed by CPL" speed={0.1} scale={1.12} className="hero-photo img-enhance absolute bottom-0 right-4 h-[34%] w-[40%] rounded-2xl border-4 border-ink object-cover shadow-lift" />
             <div className="glass-dark absolute left-6 top-8 rounded-2xl px-5 py-4">
               <p className="font-display text-4xl font-black font-wide">60+</p>
               <p className="text-xs uppercase tracking-[0.2em] text-ink-foreground/70">Years of experience</p>
@@ -88,8 +89,12 @@ function Index() {
       {/* About */}
       <section className="mx-auto grid max-w-7xl items-center gap-16 px-6 py-24 lg:grid-cols-2">
         <div className="relative">
-          <img src={sign.url} alt="CPL — The Packaging People sign at the Willowvale factory" loading="lazy" className="img-enhance aspect-[4/3] w-full rounded-3xl object-cover shadow-lift" />
-          <img src={closeup.url} alt="Control panel of a CPL rotogravure printing press" loading="lazy" className="img-enhance absolute -bottom-10 -right-4 hidden w-56 rounded-2xl border-8 border-background object-cover shadow-lift sm:block" />
+          <div className="overflow-hidden rounded-3xl shadow-lift">
+            <ParallaxImage src={sign.url} alt="CPL — The Packaging People sign at the Willowvale factory" loading="lazy" speed={0.05} scale={1.1} className="hero-photo img-enhance aspect-[4/3] w-full object-cover" />
+          </div>
+          <div className="absolute -bottom-10 -right-4 hidden w-56 overflow-hidden rounded-2xl border-8 border-background shadow-lift sm:block">
+            <ParallaxImage src={closeup.url} alt="Control panel of a CPL rotogravure printing press" loading="lazy" speed={0.08} scale={1.12} className="hero-photo img-enhance block w-full" />
+          </div>
         </div>
         <div>
           <Eyebrow>About CPL</Eyebrow>
@@ -122,12 +127,12 @@ function Index() {
                 key={c.slug}
                 to="/products/$slug"
                 params={{ slug: c.slug }}
-                className={`group relative flex flex-col overflow-hidden rounded-3xl border bg-card p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift ${i === 0 ? "lg:col-span-2 lg:row-span-2" : ""}`}
+                className={`motion-card group relative flex flex-col overflow-hidden rounded-3xl border bg-card p-6 shadow-soft ${i === 0 ? "lg:col-span-2 lg:row-span-2" : ""}`}
               >
                 <span className="text-xs font-semibold text-muted-foreground">0{i + 1}</span>
                 <div className={`relative my-4 flex flex-1 items-center justify-center ${i === 0 ? "min-h-64" : "min-h-36"}`}>
                   <div aria-hidden className="absolute inset-4 rounded-full bg-[radial-gradient(circle,var(--secondary),transparent_70%)]" />
-                  <img src={c.images[0]} alt={`${c.name} packaging example`} loading="lazy" className={`img-enhance relative object-contain transition-transform duration-500 group-hover:scale-105 ${i === 0 ? "max-h-72" : "max-h-36"}`} />
+                  <img src={c.images[0]} alt={`${c.name} packaging example`} loading="lazy" className={`img-enhance relative object-contain transition-transform duration-700 ease-out group-hover:scale-110 ${i === 0 ? "max-h-72" : "max-h-36"}`} />
                 </div>
                 <h3 className="text-xl font-bold">{c.name}</h3>
                 {i === 0 && <p className="mt-2 text-sm text-muted-foreground">{c.short}</p>}
@@ -140,14 +145,14 @@ function Index() {
 
       {/* Capabilities */}
       <section className="relative isolate overflow-hidden bg-ink py-24 text-ink-foreground">
-        <img src={factory.url} alt="" loading="lazy" className="img-enhance absolute inset-0 -z-10 size-full object-cover opacity-55" />
+        <ParallaxImage src={factory.url} alt="" loading="lazy" speed={0.08} scale={1.14} className="img-enhance absolute inset-0 -z-10 size-full object-cover opacity-55" />
         <div className="absolute inset-0 -z-10 bg-linear-to-b from-ink/80 via-ink/45 to-ink/80" />
         <div className="mx-auto max-w-7xl px-6">
           <Eyebrow light>Manufacturing Capabilities</Eyebrow>
           <h2 className="mt-5 max-w-3xl text-4xl font-extrabold font-wide leading-tight sm:text-5xl">The full solution — we are not just a packaging supplier.</h2>
           <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {capabilities.map((c) => (
-              <div key={c.title} className="glass-dark rounded-3xl p-7">
+              <div key={c.title} className="motion-card glass-dark relative rounded-3xl p-7">
                 <c.icon className="size-8 text-accent" />
                 <h3 className="mt-6 text-xl font-bold">{c.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink-foreground/70">{c.text}</p>
@@ -160,14 +165,14 @@ function Index() {
 
       {/* Quality + Sustainability */}
       <section className="mx-auto grid max-w-7xl gap-6 px-6 py-24 lg:grid-cols-2">
-        <Link to="/quality-assurance" className="group relative overflow-hidden rounded-3xl border bg-card p-10 shadow-soft transition-all hover:shadow-lift">
+        <Link to="/quality-assurance" className="motion-card group relative overflow-hidden rounded-3xl border bg-card p-10 shadow-soft">
           <ShieldCheck className="size-10 text-primary-glow" />
           <p className="mt-8 text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">Quality Assurance</p>
           <h3 className="mt-3 text-3xl font-extrabold font-wide">First FSSC 22000 certified packaging company in Zimbabwe.</h3>
           <p className="mt-4 text-muted-foreground">UKAS FSSC 22000 certified, and SMETA 4 Pillar Audit Certified with effect from January 2015.</p>
           <span className="mt-6 inline-flex items-center gap-2 font-semibold text-primary">Our certifications <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
         </Link>
-        <Link to="/sustainability" className="group relative overflow-hidden rounded-3xl bg-brand p-10 text-primary-foreground shadow-soft transition-all hover:shadow-lift">
+        <Link to="/sustainability" className="motion-card group relative overflow-hidden rounded-3xl bg-brand p-10 text-primary-foreground shadow-soft">
           <Leaf className="size-10 text-yellow" />
           <p className="mt-8 text-xs font-semibold uppercase tracking-[0.24em] text-primary-foreground/70">Sustainability</p>
           <h3 className="mt-3 text-3xl font-extrabold font-wide">Flexible Packaging – Less Waste in the First Place.</h3>
@@ -188,7 +193,7 @@ function Index() {
           </div>
           <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {awards.map((a) => (
-              <li key={a.year + a.title} className="rounded-3xl border bg-card p-7">
+              <li key={a.year + a.title} className="motion-card relative rounded-3xl border bg-card p-7">
                 <div className="flex items-center justify-between">
                   <span className="font-display text-4xl font-black font-wide text-primary">{a.year}</span>
                   <Award className="size-6 text-accent" />
@@ -213,9 +218,9 @@ function Index() {
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {latest.map((p) => (
-            <Link key={p.slug} to="/news/$slug" params={{ slug: p.slug }} className="group overflow-hidden rounded-3xl border bg-card shadow-soft transition-all hover:-translate-y-1 hover:shadow-lift">
+            <Link key={p.slug} to="/news/$slug" params={{ slug: p.slug }} className="motion-card group relative overflow-hidden rounded-3xl border bg-card shadow-soft">
               <div className="aspect-[16/10] overflow-hidden bg-secondary">
-                <img src={p.image} alt="" loading="lazy" className="img-enhance size-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <img src={p.image} alt="" loading="lazy" className="img-enhance size-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
               </div>
               <div className="p-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">{p.date}</p>
@@ -234,7 +239,7 @@ function Index() {
           <ul className="animate-marquee flex w-max items-center gap-16">
             {[...clients, ...clients].map((c, i) => (
               <li key={i} aria-hidden={i >= clients.length} className="shrink-0">
-                <img src={c.src} alt={`${c.name} logo`} loading="lazy" className="h-14 w-auto object-contain opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0" />
+                <img src={c.src} alt={`${c.name} logo`} loading="lazy" className="h-14 w-auto object-contain opacity-80 grayscale transition-all duration-300 hover:scale-110 hover:opacity-100 hover:grayscale-0" />
               </li>
             ))}
           </ul>
@@ -250,12 +255,14 @@ function Index() {
             Working at CPL is an opportunity to be part of a diverse team, creating and thriving in a culture of outperformance. We seek people with a passion for problem-solving and a collaborative approach to work. We invite you to learn more about us.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/about/business-units" className="rounded-full border px-6 py-3 font-semibold hover:bg-secondary">More About Us</Link>
-            <Link to="/contact" className="rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground">Job Openings — Apply Here</Link>
+            <Link to="/about/business-units" className="motion-button rounded-full border px-6 py-3 font-semibold hover:bg-secondary">More About Us</Link>
+            <Link to="/contact" className="motion-button rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground">Job Openings — Apply Here</Link>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">Join us and unwrap your talent!</p>
         </div>
-        <img src={staff.url} alt="CPL staff member operating a pouch making machine" loading="lazy" className="img-enhance aspect-[4/3] w-full rounded-3xl object-cover shadow-lift" />
+        <div className="overflow-hidden rounded-3xl shadow-lift">
+          <ParallaxImage src={staff.url} alt="CPL staff member operating a pouch making machine" loading="lazy" speed={0.06} scale={1.1} className="hero-photo img-enhance aspect-[4/3] w-full object-cover" />
+        </div>
       </section>
 
       <QuoteCta />

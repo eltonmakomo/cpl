@@ -5,7 +5,7 @@ export function Prose({ children, className = "" }: { children: ReactNode; class
 }
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-3xl border bg-card p-8 shadow-soft ${className}`}>{children}</div>;
+  return <div className={`motion-card relative rounded-3xl border bg-card p-8 shadow-soft ${className}`}>{children}</div>;
 }
 
 export function BulletList({ items }: { items: string[] }) {

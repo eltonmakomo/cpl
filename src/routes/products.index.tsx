@@ -19,7 +19,7 @@ function Page() {
         <ul className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-6 py-3">
           {categories.map((c) => (
             <li key={c.slug} className="shrink-0">
-              <a href={`#${c.slug}`} className="block rounded-full border px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary">{c.name}</a>
+              <a href={`#${c.slug}`} className="block rounded-full border px-4 py-2 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-primary hover:shadow-soft">{c.name}</a>
             </li>
           ))}
         </ul>
@@ -33,13 +33,13 @@ function Page() {
                 <h2 className="mt-3 text-4xl font-extrabold font-wide">{c.name} Packaging</h2>
                 <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{c.short}</p>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <Link to="/products/$slug" params={{ slug: c.slug }} className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground">Read More <ArrowRight className="size-4" /></Link>
-                  <Link to="/contact" hash="quote" className="rounded-full border px-6 py-3 font-semibold hover:bg-secondary">Request Quote</Link>
+                  <Link to="/products/$slug" params={{ slug: c.slug }} className="motion-button inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground">Read More <ArrowRight className="size-4" /></Link>
+                  <Link to="/contact" hash="quote" className="motion-button rounded-full border px-6 py-3 font-semibold hover:bg-secondary">Request Quote</Link>
                 </div>
               </div>
-              <Link to="/products/$slug" params={{ slug: c.slug }} className="group grid grid-cols-3 gap-3 rounded-3xl bg-secondary/60 p-4" aria-label={`View ${c.name} products`}>
+              <Link to="/products/$slug" params={{ slug: c.slug }} className="motion-card group relative grid grid-cols-3 gap-3 rounded-3xl border border-transparent bg-secondary/60 p-4" aria-label={`View ${c.name} products`}>
                 {c.images.slice(0, 6).map((src) => (
-                  <div key={src} className="flex aspect-square items-center justify-center rounded-2xl bg-card p-3 shadow-soft">
+                  <div key={src} className="flex aspect-square items-center justify-center overflow-hidden rounded-2xl bg-card p-3 shadow-soft transition-transform duration-500 group-hover:-translate-y-1">
                     <img src={src} alt="" loading="lazy" className="img-enhance max-h-full object-contain transition-transform duration-500 group-hover:scale-105" />
                   </div>
                 ))}

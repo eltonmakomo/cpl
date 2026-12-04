@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { ParallaxImage } from "./ParallaxImage";
 
 export function PageHero({
   eyebrow,
@@ -17,7 +18,7 @@ export function PageHero({
   return (
     <section className="relative isolate overflow-hidden bg-ink-gradient pb-20 pt-36 text-ink-foreground sm:pt-44">
       {image && (
-        <img src={image} alt="" className="img-enhance absolute inset-0 -z-10 size-full object-cover opacity-60" fetchPriority="high" />
+        <ParallaxImage src={image} alt="" speed={0.1} scale={1.16} className="img-enhance absolute inset-0 -z-10 size-full object-cover opacity-60" fetchPriority="high" />
       )}
       <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/45 to-ink/15" />
       <div aria-hidden className="absolute -right-24 top-24 -z-10 size-[28rem] rounded-full bg-primary-glow/30 blur-3xl" />

@@ -29,8 +29,8 @@ function Page() {
             <h2 className="text-3xl font-extrabold font-wide">{a.title}</h2>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {a.photos.map((p) => (
-                <a key={p.src} href={p.src} target="_blank" rel="noreferrer" className="group overflow-hidden rounded-3xl shadow-soft">
-                  <img src={p.src} alt={p.alt} loading="lazy" className="img-enhance aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <a key={p.src} href={p.src} target="_blank" rel="noreferrer" className="motion-card group relative block overflow-hidden rounded-3xl shadow-soft">
+                  <img src={p.src} alt={p.alt} loading="lazy" className="img-enhance aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
                 </a>
               ))}
             </div>

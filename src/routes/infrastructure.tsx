@@ -26,16 +26,16 @@ function Page() {
         </div>
       </section>
       <section className="mx-auto grid max-w-7xl gap-6 px-6 pb-24 md:grid-cols-3">
-        <div className="rounded-3xl border bg-card p-8 shadow-soft">
+        <div className="motion-card relative rounded-3xl border bg-card p-8 shadow-soft">
           <h2 className="text-2xl font-bold">Storage / Distribution</h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">Spacious storage facility provides for effective storage of all raw materials that ensures no let-up in feeding the demand of Production Department. In addition, it also facilitates for storage of all finished goods that are packed for delivery to the market.</p>
           <p className="mt-3 leading-relaxed text-muted-foreground">The Storage facility is well backed by a well-knit Distribution network unit that ensures proper and on-time distribution of raw materials and finished goods.</p>
         </div>
-        <div className="rounded-3xl border bg-card p-8 shadow-soft">
+        <div className="motion-card relative rounded-3xl border bg-card p-8 shadow-soft">
           <h2 className="text-2xl font-bold">Scrap / Waste Management</h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">As an environmentally conscious company, all steps are taken to ensure that all waste scrap material generated are documented, shredded and disposed off most efficiently, without causing any ecological damage.</p>
         </div>
-        <div className="rounded-3xl bg-ink p-8 text-ink-foreground shadow-soft">
+        <div className="motion-card relative rounded-3xl bg-ink p-8 text-ink-foreground shadow-soft">
           <h2 className="text-2xl font-bold">Other Machineries</h2>
           <div className="mt-5 [&_li]:text-ink-foreground/75">
             <BulletList items={["Rotogravure printing presses (including “Auto Registration control system & Web video”).", "Flexographic printing presses.", "Slitting & Rewinding machines.", "Pouch making machines (Including Self Standing Pouches with a Zipper)."]} />

@@ -48,7 +48,7 @@ function Page() {
       <section className="mx-auto grid max-w-7xl gap-14 px-6 py-20 lg:grid-cols-[1fr_1.3fr]">
         <div className="space-y-5 text-lg leading-relaxed text-muted-foreground lg:sticky lg:top-32 lg:self-start">
           {c.body.map((p) => <p key={p.slice(0, 30)}>{p}</p>)}
-          <a href="#quote" className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand px-7 py-4 font-semibold text-primary-foreground shadow-soft">Request Quote <ArrowRight className="size-4" /></a>
+          <a href="#quote" className="motion-button mt-4 inline-flex items-center gap-2 rounded-full bg-brand px-7 py-4 font-semibold text-primary-foreground shadow-soft">Request Quote <ArrowRight className="size-4" /></a>
         </div>
         <div>
           <h2 className="mb-6 text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">Packaging we produce · {c.images.length} examples</h2>
@@ -78,11 +78,11 @@ function Page() {
 
       {prev && next && (
         <nav aria-label="More categories" className="mx-auto grid max-w-7xl gap-4 px-6 pb-24 sm:grid-cols-2">
-          <Link to="/products/$slug" params={{ slug: prev.slug }} className="group flex items-center gap-4 rounded-2xl border p-6 hover:border-primary">
+          <Link to="/products/$slug" params={{ slug: prev.slug }} className="motion-card group relative flex items-center gap-4 rounded-2xl border bg-card p-6 hover:border-primary">
             <ArrowLeft className="size-5 transition-transform group-hover:-translate-x-1" />
             <span><span className="block text-xs uppercase tracking-[0.2em] text-muted-foreground">Previous</span><span className="font-bold">{prev.name}</span></span>
           </Link>
-          <Link to="/products/$slug" params={{ slug: next.slug }} className="group flex items-center justify-end gap-4 rounded-2xl border p-6 text-right hover:border-primary">
+          <Link to="/products/$slug" params={{ slug: next.slug }} className="motion-card group relative flex items-center justify-end gap-4 rounded-2xl border bg-card p-6 text-right hover:border-primary">
             <span><span className="block text-xs uppercase tracking-[0.2em] text-muted-foreground">Next</span><span className="font-bold">{next.name}</span></span>
             <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
           </Link>

@@ -22,32 +22,32 @@ export function Header() {
           scrolled ? "glass shadow-soft" : "bg-background/80 backdrop-blur-md"
         }`}
       >
-        <Link to="/" aria-label="CPL home" className="shrink-0">
+        <Link to="/" aria-label="CPL home" className="shrink-0 transition-transform duration-300 hover:scale-[1.02]">
           <Logo className="h-10" />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-          <Link to="/" className="rounded-lg px-3 py-2 text-sm font-medium text-foreground/80 hover:text-primary" activeOptions={{ exact: true }} activeProps={{ className: "text-primary" }}>
+          <Link to="/" className="nav-link rounded-lg px-3 py-2 text-sm font-medium text-foreground/80 hover:text-primary" activeOptions={{ exact: true }} activeProps={{ className: "text-primary" }}>
             Home
           </Link>
           {navGroups.map((g) => (
             <div key={g.label} className="group relative">
               <Link
                 to={g.to}
-                className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-foreground/80 hover:text-primary"
+                className="nav-link flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-foreground/80 hover:text-primary"
                 activeProps={{ className: "text-primary" }}
               >
                 {g.label}
                 <ChevronDown className="size-3.5 opacity-60 transition-transform group-hover:rotate-180" aria-hidden />
               </Link>
-              <div className="invisible absolute left-1/2 top-full w-64 -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+              <div className="invisible absolute left-1/2 top-full w-64 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                 <ul className="glass rounded-xl p-2 shadow-lift">
                   {g.items.map((i) => (
                     <li key={i.label}>
                       <Link
                         to={i.to}
                         {...(i.params ? { params: i.params } : {})}
-                        className="block rounded-lg px-3 py-2 text-sm text-foreground/85 hover:bg-secondary hover:text-primary"
+                        className="block rounded-lg px-3 py-2 text-sm text-foreground/85 transition-all duration-200 hover:translate-x-1 hover:bg-secondary hover:text-primary"
                       >
                         {i.label}
                       </Link>
@@ -57,10 +57,10 @@ export function Header() {
               </div>
             </div>
           ))}
-          <Link to="/graphiti-maxpak" className="rounded-lg px-3 py-2 text-sm font-medium text-foreground/80 hover:text-primary" activeProps={{ className: "text-primary" }}>
+          <Link to="/graphiti-maxpak" className="nav-link rounded-lg px-3 py-2 text-sm font-medium text-foreground/80 hover:text-primary" activeProps={{ className: "text-primary" }}>
             Graphiti/Maxpak
           </Link>
-          <Link to="/contact" className="rounded-lg px-3 py-2 text-sm font-medium text-foreground/80 hover:text-primary" activeProps={{ className: "text-primary" }}>
+          <Link to="/contact" className="nav-link rounded-lg px-3 py-2 text-sm font-medium text-foreground/80 hover:text-primary" activeProps={{ className: "text-primary" }}>
             Contact
           </Link>
         </nav>
@@ -69,7 +69,7 @@ export function Header() {
           <Link
             to="/contact"
             hash="quote"
-            className="hidden rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5 sm:inline-flex"
+            className="motion-button hidden rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-soft sm:inline-flex"
           >
             Request a Quote
           </Link>
