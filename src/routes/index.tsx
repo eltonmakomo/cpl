@@ -1,8 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Award, Factory, Layers, Leaf, Printer, ShieldCheck, Sparkles } from "lucide-react";
-import s2 from "@/assets/slider2.jpg.asset.json";
-import s3 from "@/assets/slider3.jpg.asset.json";
-import s4 from "@/assets/slider4.jpg.asset.json";
 import sign from "@/assets/sign.jpg.asset.json";
 import closeup from "@/assets/machine-closeup.jpg.asset.json";
 import staff from "@/assets/staff.jpg.asset.json";
@@ -12,6 +9,7 @@ import { seo } from "@/lib/seo";
 import { Eyebrow } from "@/components/site/PageHero";
 import { QuoteCta } from "@/components/site/QuoteCta";
 import { ParallaxImage } from "@/components/site/ParallaxImage";
+import { HomeBannerSlider } from "@/components/site/HomeBannerSlider";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -34,11 +32,10 @@ function Index() {
   return (
     <>
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-ink-gradient pt-32 text-ink-foreground sm:pt-40">
-        <div aria-hidden className="absolute -left-40 top-20 -z-10 size-[36rem] rounded-full bg-primary-glow/25 blur-3xl" />
-        <div aria-hidden className="absolute right-0 top-0 -z-10 h-full w-1/2 bg-[linear-gradient(90deg,transparent,color-mix(in_oklab,var(--cyan)_8%,transparent))]" />
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 pb-20 lg:grid-cols-[1.05fr_1fr]">
-          <div>
+      <section className="bg-ink text-ink-foreground">
+        <HomeBannerSlider>
+          <div className="mx-auto w-full max-w-7xl px-6">
+          <div className="max-w-2xl">
             <p className="animate-rise flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-accent">
               <span className="cmyk-bar h-1 w-12 rounded-full" /> The Packaging People · Since 1959
             </p>
@@ -59,16 +56,8 @@ function Index() {
             </div>
           </div>
 
-          <div className="relative h-[440px] sm:h-[540px]">
-            <ParallaxImage src={s2.url} alt="Snack and biscuit packaging printed by CPL" fetchPriority="high" speed={0.04} scale={1.08} className="hero-photo img-enhance absolute right-0 top-0 h-[62%] w-[92%] rounded-3xl object-cover shadow-lift" />
-            <ParallaxImage src={s3.url} alt="Soap, detergent and confectionery packaging printed by CPL" speed={0.07} scale={1.1} className="hero-photo img-enhance absolute bottom-10 left-0 h-[46%] w-[66%] rounded-3xl border-4 border-ink object-cover shadow-lift" />
-            <ParallaxImage src={s4.url} alt="Dairy, tea and frozen food packaging printed by CPL" speed={0.1} scale={1.12} className="hero-photo img-enhance absolute bottom-0 right-4 h-[34%] w-[40%] rounded-2xl border-4 border-ink object-cover shadow-lift" />
-            <div className="glass-dark absolute left-6 top-8 rounded-2xl px-5 py-4">
-              <p className="font-display text-4xl font-black font-wide">60+</p>
-              <p className="text-xs uppercase tracking-[0.2em] text-ink-foreground/70">Years of experience</p>
-            </div>
           </div>
-        </div>
+        </HomeBannerSlider>
         <div className="border-t border-ink-foreground/10">
           <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-6 lg:grid-cols-4">
             {[
