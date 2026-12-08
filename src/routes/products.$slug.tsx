@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { categories, clients, getCategory } from "@/lib/content";
+import { packCutouts } from "@/lib/pack-cutouts";
 import { PageHero } from "@/components/site/PageHero";
 import { ProductTile, packName } from "@/components/site/ProductTile";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
@@ -44,7 +45,7 @@ function Page() {
   const prev = categories[(idx - 1 + categories.length) % categories.length];
   return (
     <>
-      <PageHero eyebrow="Products" title={c.name} image={c.images[0]} crumbs={[{ label: "Products", to: "/products" }]} intro={c.short} />
+      <PageHero eyebrow="Products" title={c.name} packImage={packCutouts[c.slug] ?? c.images[0]} packAlt={`${c.name} packaging made by CPL`} crumbs={[{ label: "Products", to: "/products" }]} intro={c.short} />
       <section className="mx-auto grid max-w-7xl gap-14 px-6 py-20 lg:grid-cols-[1fr_1.3fr]">
         <div className="space-y-5 text-lg leading-relaxed text-muted-foreground lg:sticky lg:top-32 lg:self-start">
           {c.body.map((p) => <p key={p.slice(0, 30)}>{p}</p>)}

@@ -36,3 +36,4 @@ use the editor.
 - Nav lives in src/components/site/nav.ts; never add a Management Team page. Why: client asked to remove it.
 - Keep the homepage photo carousel in HomeBannerSlider using Embla and shared ParallaxImage; this isolates slide controls and preserves accessible, reduced-motion-aware behaviour.
 - Inside-page banners (PageHero) are image-free dark gradient by client request; the image prop is ignored.
+- Product page banners show a transparent pack cut-out (src/lib/pack-cutouts.ts, assets in src/assets/packs) on the right over the dark gradient.

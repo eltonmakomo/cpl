@@ -6,6 +6,8 @@ export function PageHero({
   title,
   intro,
   crumbs = [],
+  packImage,
+  packAlt = "",
 }: {
   eyebrow: string;
   title: string;
@@ -13,11 +15,15 @@ export function PageHero({
   /** Ignored: inside banners use the image-free dark style. */
   image?: string | undefined;
   crumbs?: { label: string; to: string }[];
+  /** Cut-out product pack shown on the right of the banner. */
+  packImage?: string | undefined;
+  packAlt?: string;
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-ink-gradient pb-20 pt-36 text-ink-foreground sm:pt-44">
       <div aria-hidden className="absolute -right-24 top-24 -z-10 size-[28rem] rounded-full bg-primary-glow/30 blur-3xl" />
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="min-w-0">
         <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-xs text-ink-foreground/60">
           <Link to="/" className="hover:text-ink-foreground">Home</Link>
           {crumbs.map((c) => (
@@ -37,6 +43,13 @@ export function PageHero({
           {title}
         </h1>
         {intro && <div className="animate-rise mt-6 max-w-2xl text-lg leading-relaxed text-ink-foreground/75">{intro}</div>}
+        </div>
+        {packImage && (
+          <div className="relative hidden justify-center lg:flex">
+            <div aria-hidden className="absolute inset-0 m-auto size-72 rounded-full bg-primary-glow/35 blur-3xl" />
+            <img src={packImage} alt={packAlt} fetchPriority="high" width={360} height={360} className="animate-rise relative max-h-80 w-auto max-w-[22rem] object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.45)] transition-transform duration-700 hover:-translate-y-2 hover:rotate-1" />
+          </div>
+        )}
       </div>
     </section>
   );
