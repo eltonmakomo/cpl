@@ -1,26 +1,21 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { ParallaxImage } from "./ParallaxImage";
 
 export function PageHero({
   eyebrow,
   title,
   intro,
-  image,
   crumbs = [],
 }: {
   eyebrow: string;
   title: string;
   intro?: ReactNode;
+  /** Ignored: inside banners use the image-free dark style. */
   image?: string | undefined;
   crumbs?: { label: string; to: string }[];
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-ink-gradient pb-20 pt-36 text-ink-foreground sm:pt-44">
-      {image && (
-        <ParallaxImage src={image} alt="" speed={0.1} scale={1.16} className="img-enhance absolute inset-0 -z-10 size-full object-cover opacity-60" fetchPriority="high" />
-      )}
-      <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/45 to-ink/15" />
       <div aria-hidden className="absolute -right-24 top-24 -z-10 size-[28rem] rounded-full bg-primary-glow/30 blur-3xl" />
       <div className="mx-auto max-w-7xl px-6">
         <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-xs text-ink-foreground/60">

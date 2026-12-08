@@ -7,4 +7,4 @@
 - [x] Banner factory video
 - [x] Dropdown blur match header
 - [x] Fix missing news image
-- [ ] Inside page banners: image-free style from user screenshot
+- [x] Inside page banners image-free
