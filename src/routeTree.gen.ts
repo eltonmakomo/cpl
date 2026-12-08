@@ -22,7 +22,6 @@ import { Route as AboutBusinessUnitsRouteImport } from './routes/about.business-
 import { Route as AboutCorporateProfileRouteImport } from './routes/about.corporate-profile'
 import { Route as AboutHistoryRouteImport } from './routes/about.history'
 import { Route as GalleryPhotosRouteImport } from './routes/gallery.photos'
-import { Route as GalleryVideosRouteImport } from './routes/gallery.videos'
 import { Route as NewsIndexRouteImport } from './routes/news.index'
 import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
@@ -96,11 +95,6 @@ const GalleryPhotosRoute = GalleryPhotosRouteImport.update({
   path: '/gallery/photos',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GalleryVideosRoute = GalleryVideosRouteImport.update({
-  id: '/gallery/videos',
-  path: '/gallery/videos',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const NewsIndexRoute = NewsIndexRouteImport.update({
   id: '/news/',
   path: '/news/',
@@ -152,7 +146,6 @@ export interface FileRoutesByFullPath {
   '/about/corporate-profile': typeof AboutCorporateProfileRoute
   '/about/history': typeof AboutHistoryRoute
   '/gallery/photos': typeof GalleryPhotosRoute
-  '/gallery/videos': typeof GalleryVideosRoute
   '/news/$slug': typeof NewsSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/sustainability/environmental-responsibility': typeof SustainabilityEnvironmentalResponsibilityRoute
@@ -175,7 +168,6 @@ export interface FileRoutesByTo {
   '/about/corporate-profile': typeof AboutCorporateProfileRoute
   '/about/history': typeof AboutHistoryRoute
   '/gallery/photos': typeof GalleryPhotosRoute
-  '/gallery/videos': typeof GalleryVideosRoute
   '/news/$slug': typeof NewsSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/sustainability/environmental-responsibility': typeof SustainabilityEnvironmentalResponsibilityRoute
@@ -199,7 +191,6 @@ export interface FileRoutesById {
   '/about/corporate-profile': typeof AboutCorporateProfileRoute
   '/about/history': typeof AboutHistoryRoute
   '/gallery/photos': typeof GalleryPhotosRoute
-  '/gallery/videos': typeof GalleryVideosRoute
   '/news/$slug': typeof NewsSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/sustainability/environmental-responsibility': typeof SustainabilityEnvironmentalResponsibilityRoute
@@ -224,7 +215,6 @@ export interface FileRouteTypes {
     | '/about/corporate-profile'
     | '/about/history'
     | '/gallery/photos'
-    | '/gallery/videos'
     | '/news/$slug'
     | '/products/$slug'
     | '/sustainability/environmental-responsibility'
@@ -247,7 +237,6 @@ export interface FileRouteTypes {
     | '/about/corporate-profile'
     | '/about/history'
     | '/gallery/photos'
-    | '/gallery/videos'
     | '/news/$slug'
     | '/products/$slug'
     | '/sustainability/environmental-responsibility'
@@ -270,7 +259,6 @@ export interface FileRouteTypes {
     | '/about/corporate-profile'
     | '/about/history'
     | '/gallery/photos'
-    | '/gallery/videos'
     | '/news/$slug'
     | '/products/$slug'
     | '/sustainability/environmental-responsibility'
@@ -294,7 +282,6 @@ export interface RootRouteChildren {
   AboutCorporateProfileRoute: typeof AboutCorporateProfileRoute
   AboutHistoryRoute: typeof AboutHistoryRoute
   GalleryPhotosRoute: typeof GalleryPhotosRoute
-  GalleryVideosRoute: typeof GalleryVideosRoute
   NewsSlugRoute: typeof NewsSlugRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   SustainabilityEnvironmentalResponsibilityRoute: typeof SustainabilityEnvironmentalResponsibilityRoute
@@ -398,13 +385,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GalleryPhotosRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/gallery/videos': {
-      id: '/gallery/videos'
-      path: '/gallery/videos'
-      fullPath: '/gallery/videos'
-      preLoaderRoute: typeof GalleryVideosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/news/': {
       id: '/news/'
       path: '/news'
@@ -470,7 +450,6 @@ const rootRouteChildren: RootRouteChildren = {
   AboutCorporateProfileRoute: AboutCorporateProfileRoute,
   AboutHistoryRoute: AboutHistoryRoute,
   GalleryPhotosRoute: GalleryPhotosRoute,
-  GalleryVideosRoute: GalleryVideosRoute,
   NewsSlugRoute: NewsSlugRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   SustainabilityEnvironmentalResponsibilityRoute:

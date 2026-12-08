@@ -51,7 +51,6 @@ export function Footer() {
             <li><Link to="/blog" className="footer-link inline-block hover:text-ink-foreground">Blog</Link></li>
             <li><Link to="/news" className="footer-link inline-block hover:text-ink-foreground">News</Link></li>
             <li><Link to="/gallery/photos" className="footer-link inline-block hover:text-ink-foreground">Photo Gallery</Link></li>
-            <li><Link to="/gallery/videos" className="footer-link inline-block hover:text-ink-foreground">Video Gallery</Link></li>
           </ul>
           <h3 className="mt-8 text-sm font-semibold uppercase tracking-[0.18em] text-accent">Connect</h3>
           <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm text-ink-foreground/75">

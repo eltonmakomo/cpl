@@ -8,3 +8,4 @@
 - [x] Dropdown blur match header
 - [x] Fix missing news image
 - [x] Inside page banners image-free
+- [x] Remove the video gallery

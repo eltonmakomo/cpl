@@ -45,7 +45,6 @@ export const navGroups: NavGroup[] = [
       { label: "News", to: "/news" },
       { label: "Blog", to: "/blog" },
       { label: "Photo Gallery", to: "/gallery/photos" },
-      { label: "Video Gallery", to: "/gallery/videos" },
     ],
   },
 ];
