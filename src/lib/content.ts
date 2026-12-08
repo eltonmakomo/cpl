@@ -1,7 +1,11 @@
+import cplLogo from "@/assets/cpl-logo.png.asset.json";
 // Site content, taken verbatim from the original cpl.co.zw website.
 import pouchMachinePhoto from "@/assets/pouch-machine.jpg.asset.json";
 
 const U = "https://cpl.co.zw/wp-content/uploads";
+// Self-hosted copies of the original cpl.co.zw uploads, keyed by "YYYY/MM/file".
+const stored = import.meta.glob<{ url: string }>("../assets/cpl/*.asset.json", { eager: true, import: "default" });
+const asset = (p: string) => stored[`../assets/cpl/${p.replace(/\//g, "_")}.asset.json`]?.url ?? `${U}/${p}`;
 
 export type Category = {
   slug: string;
@@ -11,7 +15,7 @@ export type Category = {
   images: string[];
 };
 
-const img = (paths: string[]) => paths.map((p) => `${U}/${p}`);
+const img = (paths: string[]) => paths.map(asset);
 
 export const categories: Category[] = [
   {
@@ -152,7 +156,7 @@ export const posts: Post[] = [
     title: "Commitment to Service Excellence",
     date: "14 February 2018",
     excerpt: "As always, our number one goal is customer satisfaction through offering the best quality products and solutions when it comes to packaging.",
-    image: `${U}/2022/01/Unilever-Cert-and-trophy.jpg`,
+    image: asset("2022/01/Unilever-Cert-and-trophy.jpg"),
     body: [
       "As always, our number one goal is customer satisfaction through offering the best quality products and solutions when it comes to packaging.",
       "Unilever Recognise and Appreciate our Commitment to Service and Excellence.",
@@ -164,7 +168,7 @@ export const posts: Post[] = [
     title: "NAQA Awards",
     date: "2 February 2018",
     excerpt: "CPL won the 1st Runner-Up Product of the year (SME) – 2017 National Quality Awards (NAQA)",
-    image: `${U}/2022/01/naqa-award.jpg`,
+    image: asset("2022/01/naqa-award.jpg"),
     body: ["CPL won the 1st Runner-Up Product of the year (SME) – 2017 National Quality Awards (NAQA)"],
   },
   {
@@ -184,7 +188,7 @@ export const posts: Post[] = [
     title: "CPL Attains UKAS FSSC 22000 Certification",
     date: "30 November 2017",
     excerpt: "As an organization we strive to give our customers the best possible quality. We tirelessly continue to look at ways of improving our offering through investment into the right technology as well as modern day quality systems.",
-    image: `${U}/2022/01/certificate.jpg`,
+    image: asset("2022/01/certificate.jpg"),
     body: [
       "As an organization we strive to give our customers the best possible quality. We tirelessly continue to look at ways of improving our offering through investment into the right technology as well as modern day quality systems. Back in 2001, we became the first flexible packaging company to adopt ISO 9001 and as the consumers continue to evolve and become more sophisticated and with the growth of our markets into multinationals, more demand for quality and food safe packaging saw us invest in a United Kingdom Association of Standards Certificate in Food Safety Certification System (UKAS FSSC 22000), audited and verified by Bureau Veritas. This has been a major milestone as we have again become the first flexible packaging in Zimbabwe to attain such a standard. As always, we continue to lead and others follow.",
     ],
@@ -195,7 +199,7 @@ export const posts: Post[] = [
     title: "Winner – Product Of Year 2016 SAZ NAQA & SADC Quality Awards",
     date: "9 October 2017",
     excerpt: "CPL is proud to announce that it was voted as the overall winner of the Best Product of the Year 2016 in the Standards Association of Zimbabwe (SAZ) National Annual Quality Awards (NAQA).",
-    image: `${U}/2022/01/awards.jpg`,
+    image: asset("2022/01/awards.jpg"),
     body: [
       "CPL is proud to announce that it was voted as the overall winner of the Best Product of the Year 2016 in the Standards Association of Zimbabwe (SAZ) National Annual Quality Awards (NAQA). Beginning of the year 2017 CPL was chosen to represent Zimbabwe in the regional event of 2017 SADC Quality Awards where we flew the Zimbabwean Flag higher by scooping the same award at regional level, fortressing our position in the market as a force to reckon in the flexible packaging industry not only in the domestic market but at regional and international levels.",
     ],
@@ -290,12 +294,12 @@ export const contact = {
 };
 
 export const certificates = {
-  fssc: `${U}/2022/01/Vortigen-FSSC-FSC01-Exp-6.10.2019.pdf`,
-  fssc2: `${U}/2022/01/Vortigen-FSSC-FSC01-Exp-6.10.20191.pdf`,
+  fssc: asset("2022/01/Vortigen-FSSC-FSC01-Exp-6.10.2019.pdf"),
+  fssc2: asset("2022/01/Vortigen-FSSC-FSC01-Exp-6.10.20191.pdf"),
 };
 
 export const brandImages = {
-  logo: "https://cpl.co.zw/wp-content/themes/CPL/img/logo.png",
-  maxpakLogo: `${U}/2022/01/maxpak-logo.png`,
-  graphiti: `${U}/2022/01/graphitti_0.jpg`,
+  logo: cplLogo.url,
+  maxpakLogo: asset("2022/01/maxpak-logo.png"),
+  graphiti: asset("2022/01/graphitti_0.jpg"),
 };

@@ -9,3 +9,4 @@
 - [x] Fix missing news image
 - [x] Inside page banners image-free
 - [x] Remove the video gallery
+- [x] Self-host all images so they show wherever the site is hosted

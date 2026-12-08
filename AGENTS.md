@@ -31,7 +31,7 @@ use the editor.
 
 ## Project rules
 - Site copy lives in src/lib/content.ts, taken from the original cpl.co.zw site; don't invent content. Why: client requires the live site as the single source of truth.
-- Product pack images are hotlinked from cpl.co.zw; enhanced photos/logo are Lovable assets in src/assets. Why: keep the repo light.
+- All images (incl. original cpl.co.zw uploads, in src/assets/cpl keyed by "YYYY/MM/file" with / → _) are Lovable assets; never hotlink cpl.co.zw. Why: images must show wherever the site is hosted.
 - Enquiries (contact + quote) insert into public.enquiries (anon insert only, no read). Why: public form, private data.
 - Nav lives in src/components/site/nav.ts; never add a Management Team page. Why: client asked to remove it.
 - Keep the homepage photo carousel in HomeBannerSlider using Embla and shared ParallaxImage; this isolates slide controls and preserves accessible, reduced-motion-aware behaviour.
