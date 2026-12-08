@@ -37,3 +37,4 @@ use the editor.
 - Keep the homepage photo carousel in HomeBannerSlider using Embla and shared ParallaxImage; this isolates slide controls and preserves accessible, reduced-motion-aware behaviour.
 - Inside-page banners (PageHero) are image-free dark gradient by client request; the image prop is ignored.
 - Product page banners show a transparent pack cut-out (src/lib/pack-cutouts.ts, assets in src/assets/packs) on the right over the dark gradient.
+- Preserve the CPL place-specific Google Maps embed from cpl.co.zw/contact/ rather than a coordinate-only map. Why: the original embed selects the named CPL business listing.

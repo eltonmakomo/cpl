@@ -44,7 +44,7 @@ function Page() {
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-6 pb-24">
-        <iframe title="CPL location map" className="h-96 w-full rounded-3xl border" loading="lazy" src="https://www.google.com/maps?q=-17.882331,30.968389&z=15&output=embed" />
+        <iframe title="CPL location map" className="h-96 w-full rounded-3xl border" loading="lazy" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10739.625099896057!2d30.96726822685436!3d-17.88401015067023!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1931a17734f6dac3%3A0xfef2747dbaef6192!2sCPL!5e0!3m2!1sen!2szw!4v1637653964318!5m2!1sen!2szw" />
       </section>
     </>
   );
