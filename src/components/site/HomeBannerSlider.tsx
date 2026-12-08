@@ -6,8 +6,11 @@ import { ParallaxImage } from "./ParallaxImage";
 import s2 from "@/assets/slider2.jpg.asset.json";
 import s3 from "@/assets/slider3.jpg.asset.json";
 import s4 from "@/assets/slider4.jpg.asset.json";
+import factoryVideo from "@/assets/factory_workers.mp4.asset.json";
+import factoryPoster from "@/assets/factory_workers_poster.jpg.asset.json";
 
-const slides = [
+const slides: { image: string; alt: string; video?: string }[] = [
+  { image: factoryPoster.url, video: factoryVideo.url, alt: "CPL team printing and finishing flexible packaging on the factory floor" },
   { image: s2.url, alt: "Snack and biscuit packaging printed by CPL" },
   { image: s3.url, alt: "Soap, detergent and confectionery packaging printed by CPL" },
   { image: s4.url, alt: "Dairy, tea and frozen food packaging printed by CPL" },
@@ -70,7 +73,13 @@ export function HomeBannerSlider({ children }: { children: ReactNode }) {
         <div className="flex h-full touch-pan-y">
           {slides.map((slide, index) => (
             <div key={slide.image} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${slides.length}`} aria-hidden={index !== selected} className="relative h-full min-w-0 flex-[0_0_100%] overflow-hidden">
-              <ParallaxImage src={slide.image} alt={slide.alt} fetchPriority={index === 0 ? "high" : "auto"} speed={0.04} scale={1.08} className="img-enhance absolute inset-0 size-full object-cover object-center" />
+              {slide.video ? (
+                reducedMotion
+                  ? <img src={slide.image} alt={slide.alt} fetchPriority="high" width={1920} height={1080} className="absolute inset-0 size-full object-cover object-center" />
+                  : <video src={slide.video} poster={slide.image} autoPlay muted loop playsInline aria-label={slide.alt} className="absolute inset-0 size-full object-cover object-center" />
+              ) : (
+                <ParallaxImage src={slide.image} alt={slide.alt} fetchPriority="low" speed={0.04} scale={1.08} className="img-enhance absolute inset-0 size-full object-cover object-center" />
+              )}
             </div>
           ))}
         </div>

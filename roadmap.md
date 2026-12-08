@@ -4,3 +4,6 @@
 - [x] Make sure every required page exists (incl. Media overview)
 - [x] Make the homepage banner full width
 - [x] Turn the homepage banner into a slider
+- [x] Banner factory video
+- [x] Dropdown blur match header
+- [x] Fix missing news image

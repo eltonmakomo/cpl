@@ -18,10 +18,10 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
       <div
-        className={`mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-2xl px-4 py-2.5 transition-all duration-300 sm:px-5 ${
-          scrolled ? "glass shadow-soft" : "bg-background/80 backdrop-blur-md"
-        }`}
+        className="relative isolate mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-2xl px-4 py-2.5 sm:px-5"
       >
+        {/* Blur sits on its own layer so the dropdowns can blur the page behind them too. */}
+        <div aria-hidden className={`absolute inset-0 -z-10 rounded-2xl transition-all duration-300 ${scrolled ? "glass shadow-soft" : "bg-background/80 backdrop-blur-md"}`} />
         <Link to="/" aria-label="CPL home" className="shrink-0 transition-transform duration-300 hover:scale-[1.02]">
           <Logo className="h-10" />
         </Link>
@@ -41,7 +41,7 @@ export function Header() {
                 <ChevronDown className="size-3.5 opacity-60 transition-transform group-hover:rotate-180" aria-hidden />
               </Link>
               <div className="invisible absolute left-1/2 top-full w-64 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-                <ul className="glass rounded-xl p-2 shadow-lift">
+                <ul className="rounded-xl border border-background/40 bg-background/90 p-2 shadow-lift backdrop-blur-md">
                   {g.items.map((i) => (
                     <li key={i.label}>
                       <Link

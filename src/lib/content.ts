@@ -1,4 +1,6 @@
 // Site content, taken verbatim from the original cpl.co.zw website.
+import staffPhoto from "@/assets/staff.jpg.asset.json";
+
 const U = "https://cpl.co.zw/wp-content/uploads";
 
 export type Category = {
@@ -171,7 +173,7 @@ export const posts: Post[] = [
     title: "A First For Zimbabwe – Stand Up Pouch Making Machine",
     date: "17 December 2017",
     excerpt: "As we continue to buttress our position into the market as the leading flexible packaging manufacturer who strive to offer the market with innovative and exciting products",
-    image: `${U}/2017/12/pouch-maker_0-350x230.jpg`,
+    image: staffPhoto.url,
     body: [
       "As we continue to buttress our position into the market as the leading flexible packaging manufacturer who strive to offer the market with innovative and exciting products, we are proud to announce the introduction of the first Stand Up Pouch (Doy Pack) making machine in Zimbabwe. The machine has options for re-closeable zipper, euro-slot punching devices for easy merchandising, tear knicks for easy opening as well as punched holes for carrier handles on bigger pouches. The machine also has capabilities to produce 4 sided (Quad Seal) bags, standard flat pouches with Clear Front and silver or gold Back. Various products are packaged in these pouches from biltong, frozen mixed chicken portions, Spices, Cereals, detergents, chemicals and so many other dry powdered or granular products.",
     ],
