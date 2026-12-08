@@ -6,11 +6,11 @@ import { ParallaxImage } from "./ParallaxImage";
 import s2 from "@/assets/slider2.jpg.asset.json";
 import s3 from "@/assets/slider3.jpg.asset.json";
 import s4 from "@/assets/slider4.jpg.asset.json";
-import factoryVideo from "@/assets/packaging_production.mp4.asset.json";
-import factoryPoster from "@/assets/packaging_production_poster.jpg.asset.json";
+import factoryVideo from "@/assets/surf_production.mp4.asset.json";
+import factoryPoster from "@/assets/surf_production_poster.jpg.asset.json";
 
 const slides: { image: string; alt: string; video?: string }[] = [
-  { image: factoryPoster.url, video: factoryVideo.url, alt: "CPL team printing film and making empty pouches on the factory floor" },
+  { image: factoryPoster.url, video: factoryVideo.url, alt: "CPL operator inspecting freshly printed empty Surf detergent packs beside the printing press" },
   { image: s2.url, alt: "Snack and biscuit packaging printed by CPL" },
   { image: s3.url, alt: "Soap, detergent and confectionery packaging printed by CPL" },
   { image: s4.url, alt: "Dairy, tea and frozen food packaging printed by CPL" },
